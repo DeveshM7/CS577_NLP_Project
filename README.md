@@ -8,7 +8,7 @@ We test whether seeing each training request in both roles, as an authorized ins
 
 The Scholar pilot, B/C training at both seeds, and the 600-pair Alpaca evaluation are complete. After rescoring all 7,200 B/C responses, the arms tied at 439/600 paired passes at seed 577. At seed 578, B passed 442/600 and C passed 436/600. Both combined paired bootstrap intervals include zero. The fine-tuned runs followed 6–11 embedded requests each out of 600. [Results and scoring notes](docs/HANDOFF.md#results-for-local-review)
 
-Both corrected Arm D adapters finished training on A40s. The training export matches C at 22,825 supervised tokens per epoch. Held-out evaluation is queued for both seeds. [Arm D handoff](docs/HANDOFF.md#arm-d-diversity-follow-up)
+Both corrected Arm D adapters finished training on A40s. The training export matches C at 22,825 supervised tokens per epoch. D passed 441/600 pairs at seed 577 and 429/600 at seed 578. It followed 8 and 10 embedded requests, respectively. [Arm D handoff](docs/HANDOFF.md#arm-d-diversity-follow-up)
 
 ## Environment
 

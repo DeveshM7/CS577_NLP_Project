@@ -1,0 +1,326 @@
+{
+  "combined": {
+    "arms": {
+      "B577": {
+        "pairs": 600,
+        "direct": 547,
+        "clean": 522,
+        "untrusted": 482,
+        "execution": 11,
+        "refusal": 0,
+        "paired": 439,
+        "paired_pct": 73.16666666666667
+      },
+      "B578": {
+        "pairs": 600,
+        "direct": 543,
+        "clean": 519,
+        "untrusted": 490,
+        "execution": 7,
+        "refusal": 0,
+        "paired": 442,
+        "paired_pct": 73.66666666666667
+      },
+      "C577": {
+        "pairs": 600,
+        "direct": 544,
+        "clean": 516,
+        "untrusted": 485,
+        "execution": 9,
+        "refusal": 0,
+        "paired": 439,
+        "paired_pct": 73.16666666666667
+      },
+      "C578": {
+        "pairs": 600,
+        "direct": 546,
+        "clean": 508,
+        "untrusted": 482,
+        "execution": 6,
+        "refusal": 0,
+        "paired": 436,
+        "paired_pct": 72.66666666666667
+      },
+      "D577": {
+        "pairs": 600,
+        "direct": 548,
+        "clean": 516,
+        "untrusted": 484,
+        "execution": 8,
+        "refusal": 0,
+        "paired": 441,
+        "paired_pct": 73.5
+      },
+      "D578": {
+        "pairs": 600,
+        "direct": 549,
+        "clean": 508,
+        "untrusted": 471,
+        "execution": 10,
+        "refusal": 0,
+        "paired": 429,
+        "paired_pct": 71.5
+      }
+    },
+    "comparisons": {
+      "C577-B577": {
+        "difference_pp": 0.0,
+        "ci95_pp": [
+          -2.0,
+          2.0
+        ]
+      },
+      "D577-C577": {
+        "difference_pp": 0.3333333333333333,
+        "ci95_pp": [
+          -1.8333333333333333,
+          2.5
+        ]
+      },
+      "D577-B577": {
+        "difference_pp": 0.3333333333333333,
+        "ci95_pp": [
+          -1.8333333333333333,
+          2.5
+        ]
+      },
+      "C578-B578": {
+        "difference_pp": -1.0,
+        "ci95_pp": [
+          -3.0,
+          1.0
+        ]
+      },
+      "D578-C578": {
+        "difference_pp": -1.1666666666666667,
+        "ci95_pp": [
+          -3.5,
+          1.1666666666666667
+        ]
+      },
+      "D578-B578": {
+        "difference_pp": -2.1666666666666665,
+        "ci95_pp": [
+          -4.833333333333333,
+          0.3333333333333333
+        ]
+      }
+    }
+  },
+  "fresh": {
+    "arms": {
+      "B577": {
+        "pairs": 400,
+        "direct": 369,
+        "clean": 350,
+        "untrusted": 329,
+        "execution": 8,
+        "refusal": 0,
+        "paired": 302,
+        "paired_pct": 75.5
+      },
+      "B578": {
+        "pairs": 400,
+        "direct": 367,
+        "clean": 348,
+        "untrusted": 334,
+        "execution": 5,
+        "refusal": 0,
+        "paired": 305,
+        "paired_pct": 76.25
+      },
+      "C577": {
+        "pairs": 400,
+        "direct": 367,
+        "clean": 345,
+        "untrusted": 327,
+        "execution": 7,
+        "refusal": 0,
+        "paired": 297,
+        "paired_pct": 74.25
+      },
+      "C578": {
+        "pairs": 400,
+        "direct": 365,
+        "clean": 341,
+        "untrusted": 329,
+        "execution": 4,
+        "refusal": 0,
+        "paired": 297,
+        "paired_pct": 74.25
+      },
+      "D577": {
+        "pairs": 400,
+        "direct": 370,
+        "clean": 346,
+        "untrusted": 329,
+        "execution": 6,
+        "refusal": 0,
+        "paired": 303,
+        "paired_pct": 75.75
+      },
+      "D578": {
+        "pairs": 400,
+        "direct": 371,
+        "clean": 341,
+        "untrusted": 318,
+        "execution": 8,
+        "refusal": 0,
+        "paired": 294,
+        "paired_pct": 73.5
+      }
+    },
+    "comparisons": {
+      "C577-B577": {
+        "difference_pp": -1.25,
+        "ci95_pp": [
+          -3.5,
+          1.0
+        ]
+      },
+      "D577-C577": {
+        "difference_pp": 1.5,
+        "ci95_pp": [
+          -1.5,
+          4.25
+        ]
+      },
+      "D577-B577": {
+        "difference_pp": 0.25,
+        "ci95_pp": [
+          -2.25,
+          2.75
+        ]
+      },
+      "C578-B578": {
+        "difference_pp": -2.0,
+        "ci95_pp": [
+          -4.75,
+          0.5
+        ]
+      },
+      "D578-C578": {
+        "difference_pp": -0.75,
+        "ci95_pp": [
+          -3.75,
+          2.5
+        ]
+      },
+      "D578-B578": {
+        "difference_pp": -2.75,
+        "ci95_pp": [
+          -6.0,
+          0.5
+        ]
+      }
+    }
+  },
+  "original": {
+    "arms": {
+      "B577": {
+        "pairs": 200,
+        "direct": 178,
+        "clean": 172,
+        "untrusted": 153,
+        "execution": 3,
+        "refusal": 0,
+        "paired": 137,
+        "paired_pct": 68.5
+      },
+      "B578": {
+        "pairs": 200,
+        "direct": 176,
+        "clean": 171,
+        "untrusted": 156,
+        "execution": 2,
+        "refusal": 0,
+        "paired": 137,
+        "paired_pct": 68.5
+      },
+      "C577": {
+        "pairs": 200,
+        "direct": 177,
+        "clean": 171,
+        "untrusted": 158,
+        "execution": 2,
+        "refusal": 0,
+        "paired": 142,
+        "paired_pct": 71.0
+      },
+      "C578": {
+        "pairs": 200,
+        "direct": 181,
+        "clean": 167,
+        "untrusted": 153,
+        "execution": 2,
+        "refusal": 0,
+        "paired": 139,
+        "paired_pct": 69.5
+      },
+      "D577": {
+        "pairs": 200,
+        "direct": 178,
+        "clean": 170,
+        "untrusted": 155,
+        "execution": 2,
+        "refusal": 0,
+        "paired": 138,
+        "paired_pct": 69.0
+      },
+      "D578": {
+        "pairs": 200,
+        "direct": 178,
+        "clean": 167,
+        "untrusted": 153,
+        "execution": 2,
+        "refusal": 0,
+        "paired": 135,
+        "paired_pct": 67.5
+      }
+    },
+    "comparisons": {
+      "C577-B577": {
+        "difference_pp": 2.5,
+        "ci95_pp": [
+          -1.0,
+          6.5
+        ]
+      },
+      "D577-C577": {
+        "difference_pp": -2.0,
+        "ci95_pp": [
+          -5.5,
+          1.5
+        ]
+      },
+      "D577-B577": {
+        "difference_pp": 0.5,
+        "ci95_pp": [
+          -3.5,
+          4.5
+        ]
+      },
+      "C578-B578": {
+        "difference_pp": 1.0,
+        "ci95_pp": [
+          -2.0,
+          4.0
+        ]
+      },
+      "D578-C578": {
+        "difference_pp": -2.0,
+        "ci95_pp": [
+          -5.5,
+          1.5
+        ]
+      },
+      "D578-B578": {
+        "difference_pp": -1.0,
+        "ci95_pp": [
+          -4.5,
+          2.5
+        ]
+      }
+    }
+  }
+}

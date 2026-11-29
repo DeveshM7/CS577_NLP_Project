@@ -1,6 +1,6 @@
 # Reproduce the experiment
 
-Run the commands from the repository root. Published outputs cover A and both seeds of B and C. Both corrected D adapters are included. D held-out predictions and labels are pending.
+Run the commands from the repository root. Published predictions and labels cover A and both seeds of B, C, and corrected D. Each D prediction file contains all 600 test pairs.
 
 | What you need | Files |
 |---|---|
@@ -17,7 +17,7 @@ Use Python 3.11. These commands run on CPU with the standard library.
 
 ```sh
 sha256sum -c results/SHA256SUMS
-python3.11 scripts/score_results.py tally results/scores/A-first-pass.csv results/scores/BC-second-pass.csv
+python3.11 scripts/score_results.py tally results/scores/A-first-pass.csv results/scores/BC-second-pass.csv results/scores/D-reviewed.csv
 python3.11 scripts/score_results.py sheet B577 auto review-B577.csv results/predictions/B577/*.jsonl
 ```
 

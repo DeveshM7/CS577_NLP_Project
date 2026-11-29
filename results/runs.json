@@ -132,7 +132,12 @@
         "validation_pairs.jsonl": "99c820a00c01190f005cae6dfcb59c37cabcaa159840dd53053879e09708ca33"
       },
       "adapter": "models/D577",
-      "queued_evaluation_job": 496018
+      "predictions": {
+        "combined": {
+          "job": 496018,
+          "path": "results/predictions/D577/combined.jsonl"
+        }
+      }
     },
     "D578": {
       "training_job": 495624,
@@ -147,7 +152,12 @@
         "validation_pairs.jsonl": "99c820a00c01190f005cae6dfcb59c37cabcaa159840dd53053879e09708ca33"
       },
       "adapter": "models/D578",
-      "queued_evaluation_job": 496019
+      "predictions": {
+        "combined": {
+          "job": 496019,
+          "path": "results/predictions/D578/combined.jsonl"
+        }
+      }
     }
   }
 }
