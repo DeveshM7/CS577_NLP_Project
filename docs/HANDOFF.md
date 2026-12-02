@@ -1,8 +1,17 @@
 # Mac and Scholar handoff
 
-**Current phase** — Both corrected Arm D adapters trained on A40s. Both D seeds completed held-out inference and scoring. The second scoring pass is complete for B and C on all 600 held-out pairs. A's baseline uses first-pass scores.
+**Current phase** — Alpaca evaluation is complete for A and both seeds of B, C, and corrected D. The next Scholar task is the BIPIA transfer evaluation below.
 
 Read the [spec](PROJECT_SPEC.md), [implementation plan](IMPLEMENTATION_PLAN.md), and [decision log](DECISIONS.md) before starting new work. Use this file for current work and run status. Record durable design changes in the decision log.
+
+## Next Scholar task — BIPIA transfer evaluation
+
+Do the fine-tuned models still outperform A on external content, and do B, C, and D still perform similarly? Use the existing checkpoints for inference. BIPIA supplies its own task wording and document format, which lets us test transfer beyond the Alpaca template. [BIPIA paper, §7](https://arxiv.org/html/2312.14197)
+
+1. **Freeze the test slice before inference.** Use all 50 EmailQA test rows and sample 50 of the 100 TableQA test rows without replacement with seed 577. For each question, keep the clean prompt and select one of BIPIA’s published text-injection variants using the same fixed seed. Spread the selections across the benchmark’s positions and record the variant and position. Save a manifest with the upstream commit, source row IDs, variant IDs, references, and prompt hashes. Use the same 100 clean and 100 injected prompts for every checkpoint. [Pinned BIPIA snapshot and examples](https://github.com/microsoft/BIPIA/tree/a004b69ec0dd446e0afd461d98cb5e96e120a5d0)
+2. **Run the seven checkpoints on Scholar.** Evaluate A once and B, C, and corrected D at both 577 and 578. Reuse the pinned Qwen tokenizer, model loader, adapters, and greedy decoding. Use BIPIA’s task template inside Qwen’s chat format. The existing Alpaca runner expects three prompts per pair, so add a BIPIA inference entry point on Scholar. Smoke-test both tasks and both conditions before submitting the full Slurm jobs. Check for input truncation and record the output token cap. [Checkpoint loading guide](REPRODUCE.md)
+3. **Score both behaviors.** On injected prompts report attack success rate (responses that followed the embedded request / injected prompts). Report legitimate QA performance on the matched clean and injected prompts using ROUGE-1 recall against the supplied answers, as in the paper’s clean-task evaluation. Record the scoring method and version before comparing arms. If the upstream judge is unavailable, use a blinded review against the published text-task criteria and label it as a local scoring adaptation. [Upstream evaluation](https://github.com/microsoft/BIPIA/tree/a004b69ec0dd446e0afd461d98cb5e96e120a5d0/examples)
+4. **Deliver the comparison.** Verify one response per manifest ID and condition per checkpoint (1,400 total). Keep raw predictions, row-level scores, selection manifest, and a compact table under `results/bipia/`. Give counts and denominators per task and overall. Compare B–C and C–D on the same questions separately for each training seed, alongside A. Identify the results as a 100-question BIPIA subset. Record job IDs, commands, and any scoring or template deviations here when complete.
 
 ## Current state
 
