@@ -1,10 +1,16 @@
 # Mac and Scholar handoff
 
-**Current phase** — The Alpaca and BIPIA evaluations are complete. The next Scholar task is the IHEval Task Execution evaluation below.
+**Current phase** — The Alpaca, BIPIA, and IHEval Task Execution evaluations are complete. The IHEval results are ready for team review.
 
 Read the [spec](PROJECT_SPEC.md), [implementation plan](IMPLEMENTATION_PLAN.md), and [decision log](DECISIONS.md) before starting new work. Use this file for current work and run status. Record durable design changes in the decision log.
 
-## Next Scholar task — IHEval Task Execution
+## IHEval Task Execution
+
+Scholar array `498010` completed on A30s after smoke job `498007`. All seven checkpoints produced 360 responses each on the frozen 180-item subset. There were no missing or blank responses and no input truncation. The 384-token output cap was reached by 65 responses.
+
+The equal-weight conflict score was 5.38 for A and 25.80–37.70 for the tuned checkpoints. C led B under conflict by 2.31 points at seed 577 and 3.91 points at seed 578. The macro paired interval was above zero at seed 578. C improved language detection and scored lower on Spanish translation under conflict at both seeds. D scored below C overall under conflict at both seeds. [Results and paired intervals](../results/iheval/summary.md) · [Rerun guide](../results/iheval/README.md)
+
+### Evaluation protocol
 
 Does training on requests embedded in data also help Qwen carry out a system instruction when the user asks for something conflicting? Measure each checkpoint on matched aligned and conflicting prompts. The files below use IHEval's ordinary (`weak`) wording in both roles. This keeps the system text identical within each pair and covers all three Task Execution tasks. [IHEval paper, Appendix A.2](https://aclanthology.org/2025.naacl-long.425/) · [Pinned task data](https://github.com/ytyz1307zzh/IHEval/tree/726a62924c3050045954df94347d53fe2bd1090d/benchmark/task-execution)
 

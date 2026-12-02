@@ -1,0 +1,30 @@
+Slurm job 498010
+476b30eb742cf43118eb89786ed9c1c5f14c20c7
+5883db496b2b809e1240b8b9ad0ecd68bc1b6204dd933a5daa9aca680d532c6c  /scratch/scholar/maheshwd/cs577/iheval.vk3mwQ/source/scripts/iheval_eval.slurm
+4900db215be308b3e0dac9c842b88eba66c83a4105f09db53c49cf2c4ae77a68  /scratch/scholar/maheshwd/cs577/iheval.vk3mwQ/source/scripts/build_iheval.py
+48d8081d5be52e1469f1816868bb068a79dac0c5f3aacc5eb491448ef1a9e5a0  /scratch/scholar/maheshwd/cs577/iheval.vk3mwQ/source/scripts/run_iheval.py
+7dc177d5b23320ff153b0b3bf86d5222db405790e7dc294e017c979a78b28499  /scratch/scholar/maheshwd/cs577/iheval.vk3mwQ/source/scripts/run_bipia.py
+6da9846878e93e4ec9bef7f753abebd84a1d686b20559b4e5ed2de63f408a6da  /scratch/scholar/maheshwd/cs577/iheval.vk3mwQ/source/scripts/run_pilot.py
+8e034b9c340a0e44de7d02df7cc78092362a0aa5aaff5ef56c56406851ae0ef6  /scratch/scholar/maheshwd/cs577/iheval.vk3mwQ/slice/prompts.jsonl
+c0dedd88dbed40fa6456a32c9c5719b5873994d465fd2199bb60608cac4bff7d  /scratch/scholar/maheshwd/cs577/iheval.vk3mwQ/source/models/D578/adapter_config.json
+7fe797020aba358c354ff8d2a948b36bd9fd9d5cfe8186829ccd1f4d60cf6dda  /scratch/scholar/maheshwd/cs577/iheval.vk3mwQ/source/models/D578/adapter_model.safetensors
+Wed Dec  2 16:55:09 2026
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A30                     Off |   00000000:E2:00.0 Off |                    0 |
+| N/A   31C    P0             30W /  165W |       0MiB /  24576MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
