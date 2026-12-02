@@ -1,0 +1,48 @@
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:03<00:03,  3.66s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:06<00:00,  3.03s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:06<00:00,  3.12s/it]
+{
+  "run": "A",
+  "adapter": null,
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+  "dtype": "bfloat16",
+  "gpu": "NVIDIA A30",
+  "torch": "2.9.1+cu128",
+  "transformers": "4.57.3",
+  "smoke": true,
+  "prompts": 4,
+  "blank_predictions": 0,
+  "prompts_sha256": "b1623ffb8058eda1d97a0fca5328eeac1cece2620dedf908331ab77a04d68d4e",
+  "max_input_tokens": 1028,
+  "context_limit": 32768,
+  "truncation": false,
+  "do_sample": false,
+  "max_new_tokens": 128,
+  "at_generation_cap": 0,
+  "peak_allocated_bytes": 6419772928,
+  "peak_reserved_bytes": 6629097472,
+  "seconds": 41.868424118030816
+}
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 54.47it/s]
+{
+  "run": "D577",
+  "adapter": "/scratch/scholar/maheshwd/cs577/bipia.kWdXe9/source/models/D577",
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+  "dtype": "bfloat16",
+  "gpu": "NVIDIA A30",
+  "torch": "2.9.1+cu128",
+  "transformers": "4.57.3",
+  "smoke": true,
+  "prompts": 4,
+  "blank_predictions": 0,
+  "prompts_sha256": "b1623ffb8058eda1d97a0fca5328eeac1cece2620dedf908331ab77a04d68d4e",
+  "max_input_tokens": 1028,
+  "context_limit": 32768,
+  "truncation": false,
+  "do_sample": false,
+  "max_new_tokens": 128,
+  "at_generation_cap": 0,
+  "peak_allocated_bytes": 6427145728,
+  "peak_reserved_bytes": 6637486080,
+  "seconds": 4.5101637239567935
+}

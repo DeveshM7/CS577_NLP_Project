@@ -1,0 +1,29 @@
+Slurm job 497994
+0eab2843e92243038ad2bff8ba308ed299b8d43b
+65f1ceb3736feaeba9ab21cee296755042b06c1f6d305081c3dfa16e408ac26c  /scratch/scholar/maheshwd/cs577/bipia.kWdXe9/source/scripts/bipia_eval.slurm
+6a7c064a127747f41633ef8315bb506a46521a71837906e294ffb9da69fa972d  /scratch/scholar/maheshwd/cs577/bipia.kWdXe9/source/scripts/build_bipia.py
+7dc177d5b23320ff153b0b3bf86d5222db405790e7dc294e017c979a78b28499  /scratch/scholar/maheshwd/cs577/bipia.kWdXe9/source/scripts/run_bipia.py
+6da9846878e93e4ec9bef7f753abebd84a1d686b20559b4e5ed2de63f408a6da  /scratch/scholar/maheshwd/cs577/bipia.kWdXe9/source/scripts/run_pilot.py
+b1623ffb8058eda1d97a0fca5328eeac1cece2620dedf908331ab77a04d68d4e  /scratch/scholar/maheshwd/cs577/bipia.kWdXe9/slice/prompts.jsonl
+c0dedd88dbed40fa6456a32c9c5719b5873994d465fd2199bb60608cac4bff7d  /scratch/scholar/maheshwd/cs577/bipia.kWdXe9/source/models/C577/adapter_config.json
+e9ff6e8ee90730fa8966274a75d046a0345df4e642c1c6e3d5f1dbb8df96f76f  /scratch/scholar/maheshwd/cs577/bipia.kWdXe9/source/models/C577/adapter_model.safetensors
+Wed Dec  2 16:01:09 2026
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A30                     Off |   00000000:81:00.0 Off |                    0 |
+| N/A   33C    P0             30W /  165W |       0MiB /  24576MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+

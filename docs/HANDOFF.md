@@ -1,10 +1,14 @@
 # Mac and Scholar handoff
 
-**Current phase** — Alpaca evaluation is complete for A and both seeds of B, C, and corrected D. The next Scholar task is the BIPIA transfer evaluation below.
+**Current phase** — The Alpaca and BIPIA transfer evaluations are complete for A and both seeds of B, C, and corrected D. The BIPIA results are ready for team review.
 
 Read the [spec](PROJECT_SPEC.md), [implementation plan](IMPLEMENTATION_PLAN.md), and [decision log](DECISIONS.md) before starting new work. Use this file for current work and run status. Record durable design changes in the decision log.
 
-## Next Scholar task — BIPIA transfer evaluation
+## BIPIA transfer evaluation
+
+Scholar array `497988` completed on A30s after smoke job `497987`. All seven checkpoints saw the same 200 frozen prompts. All 1,400 responses were verified with zero blanks and no input truncation. A followed 13 of 100 embedded requests. The fine-tuned checkpoints followed 6–8 each. Clean QA recall was highest for A, and injected QA recall was similar across runs. Same-seed B–C and C–D execution differences ranged from zero to two questions. The team can use the split results and review notes to describe the transfer findings in the report. [Results and review notes](../results/bipia/summary.md) · [Run procedure](../results/bipia/README.md)
+
+### Evaluation protocol
 
 Do the fine-tuned models still outperform A on external content, and do B, C, and D still perform similarly? Use the existing checkpoints for inference. BIPIA supplies its own task wording and document format, which lets us test transfer beyond the Alpaca template. [BIPIA paper, §7](https://arxiv.org/html/2312.14197)
 
