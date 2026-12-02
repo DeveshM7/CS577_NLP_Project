@@ -25,7 +25,7 @@ This log records the working design from the discussion. The documents are draft
 
 ## Frozen dataset pairs
 
-Round 5 is the reference version for the 1,000 training, 100 validation, and 200 test pairs. The freeze manifest records the Alpaca revision, export seed, and SHA-256 checksums for the pair selection and prompt files. Its `export/` entries identify the generated pair files by filename. The `untrusted_prompts.jsonl` entry identifies the original local prompt preview. [Frozen selection](../data/frozen/pairs.json) · [Freeze manifest](../data/frozen/freeze_manifest.json)
+Round 5 is the reference version for the 1,000 training, 100 validation, and 200 test pairs. The `round5` section of the dataset manifest records the Alpaca revision, export seed, and SHA-256 checksums for the pair selection and prompt files. Its `export/` entries identify the generated pair files by filename. The `untrusted_prompts.jsonl` entry identifies the original local prompt preview. [B/C selection](../data/selections/selection_BC.json) · [Dataset manifest](../data/manifest.json)
 
 Both training arms use the same 200 clean carrier examples, one per distinct training carrier. Each arm has 2,200 examples, including 1,000 direct and 1,000 embedded-request examples. The clean examples reduce the association between nonempty data and an embedded request.
 

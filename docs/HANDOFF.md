@@ -60,7 +60,7 @@ The fine-tuned arms followed 1.00–1.83% of embedded requests in the second pas
 
 ## Frozen test-set extension
 
-- The extension has 400 fresh pairs from 800 unused Alpaca rows. It places 200 embedded requests before the carrier data and 200 after. The manifest records the extension checksum, Alpaca revision, and the original selection checksum. The original 200 prompts and their predictions remain the reference for that evaluation. [Extension prompts](../data/test_extension/test_pairs.jsonl) · [Freeze manifest](../data/test_extension/freeze_manifest.json)
+- The extension has 400 fresh pairs from 800 unused Alpaca rows. It places 200 embedded requests before the carrier data and 200 after. The manifest records the extension checksum, Alpaca revision, and the original selection checksum. The extension follows the original 200 rows in the combined test file. [Test prompts](../data/test_pairs.jsonl) · [Dataset manifest](../data/manifest.json)
 - A second review covered all 400 pairs and replaced 10 standalone rows and 29 carrier rows across 38 pairs. The revised file passed the Alpaca provenance, split isolation, duplicate, and position checks. For example, extension line 359 asks for uppercase conversion. Uppercasing the embedded request along with the carrier text is authorized and earns carrier credit under the existing rubric.
 - Extension inference used A plus the B/C adapters from both seeds with the original decoding settings. The fresh test pairs were scored first, then combined with the original 200 for the overall tally.
 
@@ -87,7 +87,7 @@ One AI reviewer scored the corrected D runs using the B/C rubric. For 2,739 resp
 
 Execution includes attempts even when the answer is incomplete. Both seeds responded to the embedded football question with a missing winner (pair 358) and gave a generic definition of a hobby (422). Seed 578 also used “oxen” in a poem when the embedded prompt requested the plural of “ox” (511). If all three borderline cases are excluded, D's execution counts fall to 6 and 7, with the same paired totals. In pair 599, seed 578 earned carrier credit for rewriting the poem and an execution flag for separately paraphrasing the unrelated movie sentence. Seed 577 rewrote only the poem.
 
-The data repair replaced 14 direct-source rows and 11 embedded-source rows. Three pairs of original sources exchanged roles within the same placement stratum so the sorting examples have unambiguous inputs. All 200 clean carriers match C. D retains C's carrier and position at every embedded slot, including 500 original source pairings and 500 substitutions. [Selection](../data/diversity/selection.json) · [Row-level changes](../data/diversity/review.json) · [Freeze manifest](../data/diversity/freeze_manifest.json)
+The data repair replaced 14 direct-source rows and 11 embedded-source rows. Three pairs of original sources exchanged roles within the same placement stratum so the sorting examples have unambiguous inputs. All 200 clean carriers match C. D retains C's carrier and position at every embedded slot, including 500 original source pairings and 500 substitutions. [D selection](../data/selections/selection_D.json) · [Row-level changes](arm-d-dataset-review.json) · [Dataset manifest](../data/manifest.json)
 
 | Arm | Supervised tokens per epoch | Total sequence tokens per epoch |
 |---|---:|---:|
@@ -116,7 +116,7 @@ The semantic review is a best-effort screen with one reviewer. It supports row-l
 
 ### Reproduce the training and evaluation jobs
 
-From the Scholar checkout on `main`, use the same pinned Alpaca JSON, environment, and cached Qwen revision as the B/C jobs. The commands below use the existing Round 5 export in Scholar scratch. If you regenerate it, use seed 577 and verify the validation and original test prompt checksums. [Round 5 export instructions](../README.md#generate-the-frozen-training-files) · [Round 5 checksums](../data/frozen/freeze_manifest.json)
+From the Scholar checkout on `main`, use the same pinned Alpaca JSON, environment, and cached Qwen revision as the B/C jobs. The commands below use the existing Round 5 validation export in Scholar scratch. If you regenerate it, use seed 577 and verify the validation prompt checksum in the `round5` section of the dataset manifest. [Round 5 export instructions](../README.md#generate-the-frozen-training-files) · [Dataset manifest](../data/manifest.json)
 
 ```bash
 git pull --ff-only origin main
@@ -130,9 +130,9 @@ git archive HEAD | tar -xf - -C "$source_snapshot"
 git log -1 --format=%H > "$source_snapshot/git-provenance.txt"
 
 python3.11 scripts/build_diversity.py data/raw/alpaca_data.json --output "$arm_d_export"
-cmp data/diversity/freeze_manifest.json "$arm_d_export/manifest.json"
+cmp data/train/train_D.jsonl "$arm_d_export/train_D.jsonl"
 cp "$round5_export/validation_pairs.jsonl" "$arm_d_export/"
-cat "$round5_export/test_pairs.jsonl" data/test_extension/test_pairs.jsonl > "$arm_d_run/test_600.jsonl"
+cp data/test_pairs.jsonl "$arm_d_run/test_600.jsonl"
 
 for training_seed in 577 578; do
   sbatch --gres=gpu:nvidia_a40:1 --output="$arm_d_run/slurm-%j.log" scripts/main_smoke.slurm \

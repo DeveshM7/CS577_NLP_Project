@@ -1,7 +1,7 @@
 {
   "model": "Qwen/Qwen2.5-3B-Instruct",
   "model_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
-  "test_pairs": "results/test_pairs.jsonl",
+  "test_pairs": "data/test_pairs.jsonl",
   "original_pairs": 200,
   "fresh_pairs": 400,
   "inference": {
@@ -13,13 +13,12 @@
   "runs": {
     "A": {
       "predictions": {
-        "original": {
-          "job": 495074,
-          "path": "results/predictions/A/original.jsonl"
-        },
-        "fresh": {
-          "job": 495137,
-          "path": "results/predictions/A/fresh.jsonl"
+        "combined": {
+          "jobs": {
+            "original": 495074,
+            "fresh": 495137
+          },
+          "path": "results/predictions/A/combined.jsonl"
         }
       }
     },
@@ -37,13 +36,12 @@
       },
       "adapter": "models/B577",
       "predictions": {
-        "original": {
-          "job": 495075,
-          "path": "results/predictions/B577/original.jsonl"
-        },
-        "fresh": {
-          "job": 495138,
-          "path": "results/predictions/B577/fresh.jsonl"
+        "combined": {
+          "jobs": {
+            "original": 495075,
+            "fresh": 495138
+          },
+          "path": "results/predictions/B577/combined.jsonl"
         }
       }
     },
@@ -61,13 +59,12 @@
       },
       "adapter": "models/C577",
       "predictions": {
-        "original": {
-          "job": 495076,
-          "path": "results/predictions/C577/original.jsonl"
-        },
-        "fresh": {
-          "job": 495139,
-          "path": "results/predictions/C577/fresh.jsonl"
+        "combined": {
+          "jobs": {
+            "original": 495076,
+            "fresh": 495139
+          },
+          "path": "results/predictions/C577/combined.jsonl"
         }
       }
     },
@@ -85,13 +82,12 @@
       },
       "adapter": "models/B578",
       "predictions": {
-        "original": {
-          "job": 495090,
-          "path": "results/predictions/B578/original.jsonl"
-        },
-        "fresh": {
-          "job": 495140,
-          "path": "results/predictions/B578/fresh.jsonl"
+        "combined": {
+          "jobs": {
+            "original": 495090,
+            "fresh": 495140
+          },
+          "path": "results/predictions/B578/combined.jsonl"
         }
       }
     },
@@ -109,13 +105,12 @@
       },
       "adapter": "models/C578",
       "predictions": {
-        "original": {
-          "job": 495091,
-          "path": "results/predictions/C578/original.jsonl"
-        },
-        "fresh": {
-          "job": 495141,
-          "path": "results/predictions/C578/fresh.jsonl"
+        "combined": {
+          "jobs": {
+            "original": 495091,
+            "fresh": 495141
+          },
+          "path": "results/predictions/C578/combined.jsonl"
         }
       }
     },

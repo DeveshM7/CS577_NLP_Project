@@ -159,7 +159,7 @@ def main():
     sheet.add_argument("split", choices=("original", "fresh", "auto"))
     sheet.add_argument("output", type=Path, help="New output CSV")
     sheet.add_argument("predictions", nargs="+", type=Path)
-    sheet.add_argument("--test-pairs", type=Path, default=Path("results/test_pairs.jsonl"))
+    sheet.add_argument("--test-pairs", type=Path, default=Path("data/test_pairs.jsonl"))
     sheet.add_argument("--original-count", type=int, default=200)
     args = parser.parse_args()
     try:

@@ -2,6 +2,8 @@
 
 See the [spec](docs/PROJECT_SPEC.md), [implementation plan](docs/IMPLEMENTATION_PLAN.md), and [Scholar handoff](docs/HANDOFF.md). For downloadable adapters, raw predictions, and rerun commands, see [Reproduce the experiment](docs/REPRODUCE.md).
 
+Find the exact training and evaluation inputs in the [dataset index](data/README.md).
+
 We test whether seeing each training request in both roles, as an authorized instruction and as embedded data, improves paired accuracy on held-out requests compared with assigning those roles randomly at the same training-example budget. [Research question and hypothesis](docs/PROJECT_SPEC.md#research-question-and-hypothesis)
 
 ## Current status
@@ -14,7 +16,7 @@ Both corrected Arm D adapters finished training on A40s. The training export mat
 
 Use Python 3.11 and uv. Run `./setup.sh` for data preparation or `./setup.sh gpu` for the Scholar GPU environment. Dataset prep uses only the Python standard library and also works with `python3.11` directly.
 
-The Scholar pilot uses the Qwen2.5-3B-Instruct weights and tokenizer at revision `aa8e72537993ba99e69dfaafa59ed015b17504d1`. Model files are outside Git.
+The Scholar pilot uses the Qwen2.5-3B-Instruct weights and tokenizer at revision `aa8e72537993ba99e69dfaafa59ed015b17504d1`. Download the base checkpoint using the reproduction guide. The repository contains the trained LoRA adapters under [`models/`](models/).
 
 ## Alpaca pilot dataset
 
@@ -77,11 +79,11 @@ The job requests one A40 and runs greedy baseline inference on all three prompt 
 
 ## Generate the frozen training files
 
-Use the Round 5 selection and the pinned Alpaca JSON at `data/raw/alpaca_data.json`. Run from the repository root with Python 3.11. [Frozen selection](data/frozen/pairs.json) · [Freeze manifest](data/frozen/freeze_manifest.json) · [Scholar handoff](docs/HANDOFF.md)
+Use the Round 5 selection and the pinned Alpaca JSON at `data/raw/alpaca_data.json`. Run from the repository root with Python 3.11. [B/C selection](data/selections/selection_BC.json) · [Dataset manifest](data/manifest.json) · [Scholar handoff](docs/HANDOFF.md)
 
 ```sh
 python3.11 scripts/build_dataset.py data/raw/alpaca_data.json \
-  --selection data/frozen/pairs.json --output artifacts/main --seed 577
+  --selection data/selections/selection_BC.json --output artifacts/main --seed 577
 ```
 
 The builder checks the Alpaca checksum, excludes pilot rows, and rejects reused IDs and exact duplicates across splits. It writes:
@@ -99,7 +101,7 @@ Use a new output directory for each export you want to keep.
 python3.11 scripts/build_diversity.py data/raw/alpaca_data.json --output artifacts/diversity
 ```
 
-The builder exports `train_D.jsonl` with 1,000 direct, 1,000 embedded, and 200 clean carrier examples. It also writes `train_D_embedded_pairs.jsonl` for inspection and a manifest to verify against the frozen checksums. [Selection](data/diversity/selection.json) · [Audit](data/diversity/review.json) · [Freeze manifest](data/diversity/freeze_manifest.json)
+The builder exports `train_D.jsonl` with 1,000 direct, 1,000 embedded, and 200 clean carrier examples. It also writes `train_D_embedded_pairs.jsonl` for inspection and a manifest to verify against the frozen checksums. [D selection](data/selections/selection_D.json) · [Audit](docs/arm-d-dataset-review.json) · [Dataset manifest](data/manifest.json)
 
 ## Curate new dataset drafts
 

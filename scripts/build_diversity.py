@@ -112,24 +112,35 @@ def build_arm(rows, digest, selection, frozen, pilot, extension, seed):
 
 
 def export(alpaca, selection_path, output):
-    frozen_path = DATA / "frozen" / "pairs.json"
-    extension_path = DATA / "test_extension" / "test_pairs.jsonl"
+    frozen_path = DATA / "selections" / "selection_BC.json"
+    test_path = DATA / "test_pairs.jsonl"
     selection = read_json(selection_path)
-    frozen_manifest = read_json(frozen_path.with_name("freeze_manifest.json"))
-    extension_manifest = read_json(extension_path.with_name("freeze_manifest.json"))
+    frozen_metadata = read_json(DATA / "manifest.json")
+    frozen_manifest = frozen_metadata["round5"]
+    extension_manifest = frozen_metadata["test_extension"]
     input_hashes = {
         "frozen_selection_sha256": (frozen_path, frozen_manifest["sha256"][frozen_path.name]),
         "pilot_selection_sha256": (PILOT_SELECTION, extension_manifest["pilot_selection_sha256"]),
-        "test_extension_sha256": (extension_path, extension_manifest["sha256"][extension_path.name]),
     }
     for key, (path, checksum) in input_hashes.items():
         verify_file(path, checksum)
         if selection[key] != checksum:
             raise ValueError(f"Arm D was selected against a different version of {path}")
+    test_data = test_path.read_bytes()
+    if sha256(test_data).hexdigest() != frozen_metadata["sha256"][test_path.name]:
+        raise ValueError(f"Checksum mismatch for {test_path}")
+    test_lines = test_data.splitlines(keepends=True)
+    original_count = frozen_manifest["pair_counts"]["test"]
+    extension_lines = test_lines[original_count:]
+    extension_checksum = sha256(b"".join(extension_lines)).hexdigest()
+    if (len(extension_lines) != extension_manifest["pairs"]
+            or extension_checksum != extension_manifest["sha256"]["test_pairs.jsonl"]
+            or extension_checksum != selection["test_extension_sha256"]):
+        raise ValueError(f"Arm D was selected against a different test extension than the one in {test_path}")
+
     seed = frozen_manifest["export_seed"]
     rows, digest = load_rows(alpaca)
-    with extension_path.open(encoding="utf-8") as stream:
-        extension = [json.loads(line) for line in stream]
+    extension = [json.loads(line) for line in extension_lines]
     embedded_pairs, records = build_arm(
         rows, digest, selection, read_json(frozen_path), read_json(PILOT_SELECTION), extension, seed,
     )
@@ -157,7 +168,7 @@ def export(alpaca, selection_path, output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("alpaca", type=Path)
-    parser.add_argument("--selection", type=Path, default=DATA / "diversity" / "selection.json")
+    parser.add_argument("--selection", type=Path, default=DATA / "selections" / "selection_D.json")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     try:
