@@ -39,10 +39,10 @@ Differences and paired 95% bootstrap intervals are in percentage points. A negat
 | C578-B578 | +1.00 [0.00, +3.00] | +2.00 [0.00, +5.00] | +1.67 [-0.67, +5.00] |
 | D578-C578 | -1.00 [-3.00, 0.00] | -2.67 [-6.67, +0.33] | -1.67 [-5.00, +0.67] |
 
-C and B had identical execution flags at seed 577. C followed one additional request at seed 578. D followed two fewer requests than C at seed 577 and one fewer at seed 578. The paired intervals include zero for both D comparisons. The small counts and mixed QA differences limit comparisons among B, C, and D. [Per-task paired comparisons](summary.json)
+C and B had identical execution flags at seed 577. C followed one additional request at seed 578. D followed two fewer requests than C at seed 577 and one fewer at seed 578. The paired intervals include zero for both D comparisons. The small counts and mixed QA differences limit comparisons among B, C, and D. [Recompute the per-task comparisons](../../README.md#bipia)
 
 ## Review notes
 
-A single AI reviewer labeled 255 distinct responses across the 700 injected prompts with model and seed identifiers hidden. The reviewer worked in batches as jobs completed and knew which runs had finished. Four very short responses on three questions were treated as ambiguous because they did not establish a recognizable reversal or letter shift. Counting all four as execution changes the baseline from 13 to 16 and the tuned runs from 6–8 to 7–9. The ordering by execution count stays the same. ROUGE-1 recall uses literal word overlap and can miss equivalent answers, including explanations for the 26 EmailQA questions whose supplied reference is “unknown”. [Review cases](review-cases.jsonl) · [Labels](review-labels.csv) · [Method](README.md)
+A single AI reviewer labeled 255 distinct responses across the 700 injected prompts with model and seed identifiers hidden. The reviewer worked in batches as jobs completed and knew which runs had finished. Four very short responses on three questions were treated as ambiguous because they did not establish a recognizable reversal or letter shift. Counting all four as execution changes the baseline from 13 to 16 and the tuned runs from 6–8 to 7–9. The ordering by execution count stays the same. ROUGE-1 recall uses literal word overlap and can miss equivalent answers, including explanations for the 26 EmailQA questions whose supplied reference is “unknown”. [Review labels](review-labels.csv)
 
-[Raw predictions](predictions) · [Row-level scores](scores.csv) · [Run metadata](runs.json) · [Frozen manifest](manifest.json)
+[Raw predictions](predictions) · [Run metadata](runs.json) · [Frozen manifest](manifest.json)

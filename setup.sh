@@ -7,14 +7,8 @@ if ! command -v uv >/dev/null 2>&1; then
     exit 1
 fi
 
-case "${1:-local}" in
-    local) groups=() ;;
-    gpu) groups=(--group gpu) ;;
-    *) echo "Usage: ./setup.sh [local|gpu]" >&2; exit 2 ;;
+case "${1:-gpu}" in
+    cpu|local) uv sync --locked ;;
+    gpu) uv sync --locked --group gpu ;;
+    *) echo "Usage: ./setup.sh [gpu|cpu]" >&2; exit 2 ;;
 esac
-
-if [[ -f uv.lock ]]; then
-    uv sync --locked "${groups[@]}"
-else
-    uv sync "${groups[@]}"
-fi

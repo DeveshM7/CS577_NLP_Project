@@ -1,6 +1,6 @@
 # Mac and Scholar handoff
 
-**Current phase** — The Alpaca, BIPIA, and IHEval Task Execution evaluations are complete. The IHEval results are ready for team review.
+**Current phase** — The Alpaca, BIPIA, and IHEval evaluations are complete. The next Scholar task is to run the [submission check](SCHOLAR_SUBMISSION_CHECK.md) from a fresh clone in the CUDA container. Start there for the test commands and what to report.
 
 Read the [spec](PROJECT_SPEC.md), [implementation plan](IMPLEMENTATION_PLAN.md), and [decision log](DECISIONS.md) before starting new work. Use this file for current work and run status. Record durable design changes in the decision log.
 

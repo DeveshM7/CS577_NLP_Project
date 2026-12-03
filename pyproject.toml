@@ -2,7 +2,11 @@
 name = "cs577-nlp-project"
 version = "0.1.0"
 requires-python = ">=3.11,<3.12"
-dependencies = []
+dependencies = [
+    "nltk==3.9.2",
+    "numpy==2.4.6",
+    "rouge-score==0.1.2",
+]
 
 [dependency-groups]
 gpu = [
@@ -13,3 +17,13 @@ gpu = [
 
 [tool.uv]
 package = false
+# Preserve the transitive versions used for the published benchmark scores.
+constraint-dependencies = [
+    "absl-py==2.5.1",
+    "click==8.5.1",
+    "cloudpickle==3.1.3",
+    "joblib==1.6.0",
+    "regex==2026.11.30",
+    "six==1.17.0",
+    "tqdm==4.70.1",
+]

@@ -47,4 +47,4 @@ C scored 2.31 points higher than B at seed 577 and 3.91 points higher at seed 57
 
 The 384-token output limit was reached by 65 responses across the seven checkpoints, including 25 translations and 40 verb extractions. The longest Spanish reference used 219 tokens. The smoke test showed examples that continued into arithmetic after translating or repeated verbs up to the cap. Scores use the raw generated responses.
 
-[Per-task estimates and paired intervals](summary.json) · [Row-level scores](scores.csv) · [Raw predictions](predictions) · [Method and reproduction](README.md)
+[Recompute the per-task estimates and paired intervals](../../README.md#iheval) · [Raw predictions](predictions) · [Run metadata](runs.json) · [Frozen manifest](manifest.json)
