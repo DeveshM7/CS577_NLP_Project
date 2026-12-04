@@ -121,6 +121,13 @@ bash scripts/reproduce_scores.sh bipia
 
 This command requires **Git and internet access** to download the exact version of IHEval's official scoring code. It then scores the saved responses on CPU.
 
+In the course CUDA base image, install `git` for this command and `curl` for the Alpaca and BIPIA rebuild commands below. Run this package installation as root in a writable Ubuntu container.
+
+```sh
+apt-get update
+apt-get install -y --no-install-recommends git curl
+```
+
 ```sh
 bash scripts/reproduce_scores.sh iheval
 ```
@@ -140,7 +147,7 @@ The Alpaca scoring command writes `alpaca.json` with split-level scores and pair
 
 ## Generate the frozen training files
 
-The bundled training and test files are ready for the commands above. Expand the instructions below to rebuild them from their upstream sources.
+The bundled training and test files are ready for the commands above. Expand the instructions below to rebuild them from their upstream sources. These downloads require internet access and the tools listed under [IHEval](#iheval).
 
 <details>
 <summary>Rebuild the Alpaca training files</summary>
